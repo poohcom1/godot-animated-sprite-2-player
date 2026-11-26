@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3 uid="uid://bctia1bplvbrg"]
+[gd_scene load_steps=29 format=3 uid="uid://bctia1bplvbrg"]
 
 [ext_resource type="Texture2D" uid="uid://dc8nn6qmegal" path="res://test/assets/attack.png" id="1_gl87p"]
 [ext_resource type="Texture2D" uid="uid://nhencwst1p4y" path="res://test/assets/idle.png" id="2_njixo"]
@@ -153,6 +153,14 @@ animations = [{
 "loop": true,
 "name": &"run",
 "speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p4vpv")
+}],
+"loop": true,
+"name": &"very_long_animation_name_to_test_drop_down_fit_to_longest_item",
+"speed": 5.0
 }]
 
 [sub_resource type="Animation" id="Animation_qwq10"]
@@ -252,11 +260,42 @@ tracks/2/keys = {
 "values": [0.0, 0.0]
 }
 
+[sub_resource type="Animation" id="Animation_k0ggn"]
+resource_name = "very_long_animation_name_to_test_drop_down_fit_to_longest_item"
+length = 0.8
+loop_mode = 1
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D_Parent:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D_Parent:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["idle"]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_8rtoe"]
 _data = {
 &"attack": SubResource("Animation_qwq10"),
 &"idle": SubResource("Animation_ruwr4"),
-&"run": SubResource("Animation_ajcet")
+&"run": SubResource("Animation_ajcet"),
+&"very_long_animation_name_to_test_drop_down_fit_to_longest_item": SubResource("Animation_k0ggn")
 }
 
 [node name="TestScene" type="Node2D"]
@@ -267,6 +306,20 @@ sprite_frames = SubResource("SpriteFrames_k73iy")
 animation = &"idle"
 
 [node name="AnimatedSprite2D_Child" type="AnimatedSprite2D" parent="AnimatedSprite2D_Parent"]
+sprite_frames = SubResource("SpriteFrames_k73iy")
+animation = &"very_long_animation_name_to_test_drop_down_fit_to_longest_item"
+
+[node name="Very long node name1" type="Node2D" parent="AnimatedSprite2D_Parent/AnimatedSprite2D_Child"]
+
+[node name="Very long node name2" type="Node2D" parent="AnimatedSprite2D_Parent/AnimatedSprite2D_Child/Very long node name1"]
+
+[node name="Very long node name3" type="Node2D" parent="AnimatedSprite2D_Parent/AnimatedSprite2D_Child/Very long node name1/Very long node name2"]
+
+[node name="Very long node name4" type="Node2D" parent="AnimatedSprite2D_Parent/AnimatedSprite2D_Child/Very long node name1/Very long node name2/Very long node name3"]
+
+[node name="Very long node name5" type="Node2D" parent="AnimatedSprite2D_Parent/AnimatedSprite2D_Child/Very long node name1/Very long node name2/Very long node name3/Very long node name4"]
+
+[node name="AnimatedSprite2D_DeepChild" type="AnimatedSprite2D" parent="AnimatedSprite2D_Parent/AnimatedSprite2D_Child/Very long node name1/Very long node name2/Very long node name3/Very long node name4/Very long node name5"]
 sprite_frames = SubResource("SpriteFrames_k73iy")
 animation = &"attack"
 
