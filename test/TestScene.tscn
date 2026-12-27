@@ -302,12 +302,14 @@ _data = {
 texture_filter = 1
 
 [node name="AnimatedSprite2D_Parent" type="AnimatedSprite2D" parent="."]
+position = Vector2(48, 48)
 sprite_frames = SubResource("SpriteFrames_k73iy")
 animation = &"idle"
 
 [node name="AnimatedSprite2D_Child" type="AnimatedSprite2D" parent="AnimatedSprite2D_Parent"]
+position = Vector2(96, 0)
 sprite_frames = SubResource("SpriteFrames_k73iy")
-animation = &"very_long_animation_name_to_test_drop_down_fit_to_longest_item"
+animation = &"run"
 
 [node name="Very long node name1" type="Node2D" parent="AnimatedSprite2D_Parent/AnimatedSprite2D_Child"]
 
@@ -320,6 +322,7 @@ animation = &"very_long_animation_name_to_test_drop_down_fit_to_longest_item"
 [node name="Very long node name5" type="Node2D" parent="AnimatedSprite2D_Parent/AnimatedSprite2D_Child/Very long node name1/Very long node name2/Very long node name3/Very long node name4"]
 
 [node name="AnimatedSprite2D_DeepChild" type="AnimatedSprite2D" parent="AnimatedSprite2D_Parent/AnimatedSprite2D_Child/Very long node name1/Very long node name2/Very long node name3/Very long node name4/Very long node name5"]
+position = Vector2(96, 0)
 sprite_frames = SubResource("SpriteFrames_k73iy")
 animation = &"attack"
 
