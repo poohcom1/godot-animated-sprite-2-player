@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://bctia1bplvbrg"]
+[gd_scene format=3 uid="uid://bctia1bplvbrg"]
 
 [ext_resource type="Texture2D" uid="uid://dc8nn6qmegal" path="res://test/assets/attack.png" id="1_gl87p"]
 [ext_resource type="Texture2D" uid="uid://nhencwst1p4y" path="res://test/assets/idle.png" id="2_njixo"]
@@ -298,35 +298,33 @@ _data = {
 &"very_long_animation_name_to_test_drop_down_fit_to_longest_item": SubResource("Animation_k0ggn")
 }
 
-[node name="TestScene" type="Node2D"]
+[node name="TestScene" type="Node2D" unique_id=1168375084]
 texture_filter = 1
 
-[node name="AnimatedSprite2D_Parent" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D_Parent" type="AnimatedSprite2D" parent="." unique_id=4169195]
 position = Vector2(48, 48)
 sprite_frames = SubResource("SpriteFrames_k73iy")
 animation = &"idle"
 
-[node name="AnimatedSprite2D_Child" type="AnimatedSprite2D" parent="AnimatedSprite2D_Parent"]
+[node name="AnimatedSprite2D_Child" type="AnimatedSprite2D" parent="AnimatedSprite2D_Parent" unique_id=1559586233]
 position = Vector2(96, 0)
 sprite_frames = SubResource("SpriteFrames_k73iy")
 animation = &"run"
 
-[node name="Very long node name1" type="Node2D" parent="AnimatedSprite2D_Parent/AnimatedSprite2D_Child"]
+[node name="Very long node name1" type="Node2D" parent="AnimatedSprite2D_Parent/AnimatedSprite2D_Child" unique_id=1719609054]
 
-[node name="Very long node name2" type="Node2D" parent="AnimatedSprite2D_Parent/AnimatedSprite2D_Child/Very long node name1"]
+[node name="Very long node name2" type="Node2D" parent="AnimatedSprite2D_Parent/AnimatedSprite2D_Child/Very long node name1" unique_id=1395978248]
 
-[node name="Very long node name3" type="Node2D" parent="AnimatedSprite2D_Parent/AnimatedSprite2D_Child/Very long node name1/Very long node name2"]
+[node name="Very long node name3" type="Node2D" parent="AnimatedSprite2D_Parent/AnimatedSprite2D_Child/Very long node name1/Very long node name2" unique_id=1276267664]
 
-[node name="Very long node name4" type="Node2D" parent="AnimatedSprite2D_Parent/AnimatedSprite2D_Child/Very long node name1/Very long node name2/Very long node name3"]
+[node name="Very long node name4" type="Node2D" parent="AnimatedSprite2D_Parent/AnimatedSprite2D_Child/Very long node name1/Very long node name2/Very long node name3" unique_id=2007481299]
 
-[node name="Very long node name5" type="Node2D" parent="AnimatedSprite2D_Parent/AnimatedSprite2D_Child/Very long node name1/Very long node name2/Very long node name3/Very long node name4"]
+[node name="Very long node name5" type="Node2D" parent="AnimatedSprite2D_Parent/AnimatedSprite2D_Child/Very long node name1/Very long node name2/Very long node name3/Very long node name4" unique_id=1291420912]
 
-[node name="AnimatedSprite2D_DeepChild" type="AnimatedSprite2D" parent="AnimatedSprite2D_Parent/AnimatedSprite2D_Child/Very long node name1/Very long node name2/Very long node name3/Very long node name4/Very long node name5"]
+[node name="AnimatedSprite2D_DeepChild" type="AnimatedSprite2D" parent="AnimatedSprite2D_Parent/AnimatedSprite2D_Child/Very long node name1/Very long node name2/Very long node name3/Very long node name4/Very long node name5" unique_id=1896651414]
 position = Vector2(96, 0)
 sprite_frames = SubResource("SpriteFrames_k73iy")
 animation = &"attack"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_8rtoe")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1530693603]
+libraries/ = SubResource("AnimationLibrary_8rtoe")
