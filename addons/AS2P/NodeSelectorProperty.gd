@@ -20,7 +20,7 @@ func _get_animated_sprites(root: Node) -> Array:
 
 	if root is AnimatedSprite2D or root is AnimatedSprite3D:
 		asNodes.append(root)
-		
+
 	for child in root.get_children():
 		asNodes += _get_animated_sprites(child)
 
