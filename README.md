@@ -25,3 +25,19 @@ A Godot addon to convert animated sprite frames to animations in an animation pl
 3. Click "Import" to convert.
 
 For existing animations, the plugin will automatically update only the necessary tracks
+
+### Additional options
+
+#### Animations selection
+
+This option allows the user to selectively import animations. This is useful to avoid importing old/unused animations from AnimatedSprite,
+and to avoid overriding animations that have been manually fine-tuned.
+
+Click on Animations: "M of N Selected" dropdown and uncheck the animations you don't want to import
+
+[usage-example-exclude-animation-godot-4.4.webm](https://github.com/user-attachments/assets/20c585a6-161f-4c96-8a8a-9b60b3966461)
+
+> [!CAUTION]
+> The plugin doesn't remember selected animations and will reset selection to Select All next time.
+> This makes it easy to accidentally overwrite an animation even if you paid attention the first time, so we don't recommend relying too much on this option.
+> In any case, please verify animation changes in your VCS and revert if necessary.
