@@ -30,6 +30,8 @@ For existing animations, the plugin will automatically update only the necessary
 
 #### Animations selection
 
+![](screenshots/option-animations-selection.png)
+
 This option allows the user to selectively import animations. This is useful to avoid importing old/unused animations from AnimatedSprite,
 and to avoid overriding animations that have been manually fine-tuned.
 
